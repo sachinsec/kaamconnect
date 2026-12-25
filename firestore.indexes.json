@@ -1,0 +1,18 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "providers",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "published", "order": "ASCENDING" },
+        { "fieldPath": "status", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": [
+    { "collectionGroup": "interactions", "fieldPath": "expiresAt", "ttl": true, "indexes": [] },
+    { "collectionGroup": "searchHistory", "fieldPath": "expiresAt", "ttl": true, "indexes": [] },
+    { "collectionGroup": "recommendations", "fieldPath": "expiresAt", "ttl": true, "indexes": [] },
+    { "collectionGroup": "apiRateLimits", "fieldPath": "expiresAt", "ttl": true, "indexes": [] }
+  ]
+}

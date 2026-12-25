@@ -1,0 +1,41 @@
+.registration-card{max-width:620px}
+.registration-progress{display:flex;align-items:center;gap:12px;margin:17px 0 0;color:#7a869b;font-size:8px}
+.registration-progress .step-progress{flex:1;margin:0}
+.registration-form{margin-top:20px}
+.registration-role-choice{border:0!important;padding:0!important}
+.registration-role-choice legend{padding:0!important;margin-bottom:10px;color:#44516a;font-size:9px;font-weight:700}
+.registration-role-choice .role-choice{margin:0}
+.phone-input{display:flex;align-items:center;min-height:38px;border:1px solid #e1e6ef;border-radius:6px;overflow:hidden;background:#fff}
+.phone-input>span{display:grid;place-items:center;align-self:stretch;padding:0 12px;border-right:1px solid #e1e6ef;background:#f8f9fc;color:#495773;font-size:10px}
+.account-form .phone-input input{min-height:36px;border:0;border-radius:0}
+.registration-actions{display:flex;align-items:center;gap:9px}
+.registration-actions .account-submit{width:auto;min-width:145px;margin-left:auto}
+.verification-card{display:grid;gap:10px;padding:13px;border:1px solid #e7ebf3;border-radius:8px;background:#fcfcfe}
+.verification-card h2,.registration-review h2{margin:0;color:#2d3b55;font-size:11px}
+.verification-card>p{margin:0;color:#77839a;font-size:9px}
+.verification-card .verification-success{color:#397349;font-weight:700}
+.verification-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.verification-actions .button{font-size:9px}
+.registration-review{padding:14px;border:1px solid #e7ebf3;border-radius:8px;background:#fcfcfe}
+.registration-review dl{display:grid;grid-template-columns:130px 1fr;gap:9px 12px;margin:14px 0}
+.registration-review dt{color:#77839a;font-size:9px}
+.registration-review dd{margin:0;color:#34415b;font-size:9px;font-weight:650;overflow-wrap:anywhere}
+.registration-review .form-hint{margin-bottom:0}
+.location-selector{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.account-form .location-selector legend{grid-column:1/-1}
+.location-field{position:relative;display:grid;gap:6px;color:#44516a;font-size:9px;font-weight:650}
+.location-field input{min-width:0}
+.location-options{position:absolute;z-index:15;top:calc(100% + 3px);left:0;right:0;max-height:230px;overflow:auto;padding:4px;border:1px solid #dfe5ef;border-radius:7px;background:#fff;box-shadow:0 10px 24px #1e37641a}
+.location-options button{display:block;width:100%;padding:9px 8px;border:0;border-radius:4px;background:transparent;color:#36445e;text-align:left;font-size:9px;cursor:pointer}
+.location-options button:hover,.location-options button[aria-selected=true]{background:#f1f4ff;color:#315de8}
+.location-options p{margin:0;padding:8px;color:#77839a;font-size:8px;font-weight:400}
+.location-options .form-message{padding:8px}
+.manual-village-entry{grid-column:1/-1;display:grid;justify-items:start;gap:7px}
+.manual-village-entry>label{color:#44516a;font-size:9px;font-weight:650}
+.manual-village-entry input{width:100%;min-height:38px;border:1px solid #e1e6ef;border-radius:6px;padding:8px 10px;background:#fff;color:#283650;font-size:10px}
+.location-data-note{grid-column:1/-1;color:#8490a3;font-size:8px}
+.verified-contact{display:grid;gap:8px;padding:11px 12px;border:1px solid #e7ebf3;border-radius:7px;background:#fbfcff}
+.verified-contact p{display:flex;justify-content:space-between;gap:10px;margin:0;font-size:9px}
+.verified-contact b{color:#56637b}
+.verified-contact span{color:#34415b;overflow-wrap:anywhere}
+@media(max-width:700px){.registration-card{padding:22px 18px}.location-selector{grid-template-columns:1fr}.account-form .location-selector legend,.manual-village-entry,.location-data-note{grid-column:1}.registration-review dl{grid-template-columns:105px 1fr}}

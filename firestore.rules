@@ -1,0 +1,93 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
+    function isOwner(userId) { return signedIn() && request.auth.uid == userId; }
+    function verifiedProvider(providerId) {
+      return get(/databases/$(database)/documents/providers/$(providerId)).data.status == 'verified'
+        && get(/databases/$(database)/documents/providers/$(providerId)).data.published == true;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      // Account roles and profiles are created or changed by verified server routes.
+      allow create, update, delete: if false;
+    }
+
+    match /providers/{providerId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.ownerId == request.auth.uid)
+        || (resource.data.status == 'verified' && resource.data.published == true);
+      // Ownership edits and verification decisions are validated server-side.
+      allow create, update, delete: if false;
+    }
+
+    match /services/{serviceId} {
+      allow read: if resource.data.active == true || isAdmin();
+      // Service records are only written by the ownership/approval-aware API routes.
+      allow write: if false;
+    }
+
+    match /bookings/{bookingId} {
+      allow read: if isAdmin() || (signedIn()
+        && (resource.data.customerId == request.auth.uid
+          || get(/databases/$(database)/documents/providers/$(resource.data.providerId)).data.ownerId == request.auth.uid));
+      // Booking creation and all state transitions go through authenticated server routes.
+      allow create, update, delete: if false;
+    }
+
+    match /reviews/{reviewId} {
+      allow read: if isAdmin() || resource.data.published == true;
+      allow create, update, delete: if false;
+    }
+
+    match /favourites/{favouriteId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+      allow create, update, delete: if false;
+    }
+
+    match /searchHistory/{entryId} {
+      allow read: if signedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow write: if false;
+    }
+
+    match /interactions/{interactionId} {
+      allow read, write: if false;
+    }
+
+    match /recommendations/{recommendationId} {
+      allow read: if signedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow write: if false;
+    }
+
+    match /complaints/{complaintId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.reporterId == request.auth.uid);
+      allow create, update, delete: if false;
+    }
+
+    match /usersByEmail/{identityId} {
+      allow read, write: if false;
+    }
+
+    match /usersByPhone/{identityId} {
+      allow read, write: if false;
+    }
+
+    match /emailOtpChallenges/{challengeId} {
+      allow read, write: if false;
+    }
+
+    match /emailOtpRateLimits/{limitId} {
+      allow read, write: if false;
+    }
+
+    match /emailOtpIpRateLimits/{limitId} {
+      allow read, write: if false;
+    }
+
+    match /apiRateLimits/{limitId} {
+      allow read, write: if false;
+    }
+  }
+}

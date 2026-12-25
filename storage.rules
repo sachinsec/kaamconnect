@@ -1,0 +1,19 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() { return request.auth != null; }
+    function isProviderOwner(userId) {
+      return signedIn() && request.auth.uid == userId
+        && firestore.get(/databases/(default)/documents/users/$(userId)).data.role == 'provider';
+    }
+
+    match /provider-assets/{userId}/{assetName} {
+      allow read: if signedIn() && request.auth.token.admin == true
+        || (signedIn() && request.auth.uid == userId)
+        || firestore.get(/databases/(default)/documents/providers/$(userId)).data.status == 'verified';
+      allow write: if isProviderOwner(userId)
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('^image/(jpeg|png|webp|gif)$');
+    }
+  }
+}
